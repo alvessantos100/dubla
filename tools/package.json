@@ -1,0 +1,7 @@
+{
+  "name": "dubla-tools",
+  "private": true,
+  "dependencies": {
+    "deno": "^2.9.10"
+  }
+}

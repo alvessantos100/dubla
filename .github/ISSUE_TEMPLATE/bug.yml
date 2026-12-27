@@ -1,0 +1,27 @@
+name: Relatar uma falha
+description: Descreva o problema para que seja possível reproduzi-lo.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Evite dados pessoais, links de vídeos, chaves e registros completos. Para vulnerabilidades, consulte [Segurança](https://github.com/alvessantos100/dubla/security/policy).
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      description: Em que aba ou etapa aconteceu? Quais passos levam à falha?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Resultado esperado e resultado observado
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Sistema, versão do Dubla e navegador
+      placeholder: Ubuntu 24.04, Dubla 1.0.0, Firefox
+    validations:
+      required: true

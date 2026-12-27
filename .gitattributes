@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+**/package-lock.json linguist-generated=true
+web/src/components/ui/** linguist-vendored=true

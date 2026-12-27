@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: API e interface
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            tools/package-lock.json
+            web/package-lock.json
+      - name: Instalar FFmpeg e dependências Python
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install -r requirements.txt ruff==0.14.10
+          python -m pip check
+      - name: Verificar scripts e código Python
+        run: |
+          for script in *.sh; do bash -n "$script"; done
+          ruff check .
+          ruff format --check .
+      - name: Testar API, fila e importação
+        run: python -m unittest discover -s tests -v
+      - name: Instalar Deno e compilar a interface
+        run: |
+          npm ci --prefix tools
+          tools/node_modules/.bin/deno --version
+          npm ci --prefix web
+          npm run build --prefix web
+      - name: Testar navegação em desktop e celular
+        working-directory: web
+        run: |
+          npx playwright install --with-deps chromium --only-shell
+          npm run test:e2e
+      - name: Guardar prévia do estúdio
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: studio
+          path: web/test-results/**/studio.png
+          if-no-files-found: error
+          retention-days: 5
