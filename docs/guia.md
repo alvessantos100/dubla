@@ -14,7 +14,14 @@ O estúdio usa uma voz por vídeo. A faixa original é substituída integralment
 
 ## Continuidade do processamento
 
-O comando `./abrir.sh` usa o serviço de usuário `dubla-studio.service` quando há systemd. O serviço roda independentemente do terminal e do navegador, reinicia após falha e dura até o encerramento da sessão do usuário. Ele não é habilitado automaticamente no login. Execute o comando novamente depois de reiniciar o computador. O comando `./servico.sh` inicia apenas o serviço. Para consultar a execução use `systemctl --user status dubla-studio.service`. Para encerrar use `systemctl --user stop dubla-studio.service`.
+Em sistemas com systemd, `./abrir.sh` inicia um serviço de usuário que permanece ativo quando você fecha o navegador. Ele reinicia após falhas e termina quando a sessão do usuário se encerra. Depois de reiniciar o computador, abra o Dubla novamente.
+
+| Tarefa | Comando |
+| --- | --- |
+| Iniciar o serviço e abrir o navegador | `./abrir.sh` |
+| Iniciar apenas o serviço | `./servico.sh` |
+| Consultar o estado do serviço | `systemctl --user status dubla-studio.service` |
+| Encerrar o serviço | `systemctl --user stop dubla-studio.service` |
 
 O servidor identifica trabalhos locais interrompidos na inicialização, reaproveita o áudio completo se disponível e reinicia a etapa pendente. O reconhecimento e a tradução podem recomeçar. Na geração da voz, o estúdio reaproveita trechos já convertidos. Uma geração interrompida que use a integração online volta à revisão para evitar novas cobranças sem confirmação.
 

@@ -13,6 +13,8 @@
 
 O Dubla roda na CPU e abre no navegador. Depois da instalação, a transcrição, a tradução e as três vozes locais funcionam **sem internet, sem cadastro e sem custo por minuto**.
 
+![Estúdio do Dubla com seleção de vídeo, voz local em português brasileiro e opções de saída MP4 e MP3](docs/assets/studio.png)
+
 ## Como funciona
 
 1. **Importe um vídeo** em MP4, MOV, MKV ou WebM. Também é possível baixar um vídeo público autorizado pela aba YouTube.
@@ -21,9 +23,20 @@ O Dubla roda na CPU e abre no navegador. Depois da instalação, a transcrição
 
 O histórico guarda os trabalhos no computador. Se o servidor parar, o Dubla tenta retomar as tarefas locais na próxima inicialização.
 
+<details>
+<summary>Ver um exemplo de tradução do teste offline</summary>
+
+| Início | Inglês | Português brasileiro |
+| --- | --- | --- |
+| 00:00,000 | Welcome to the studio. | Bem-vindo ao estúdio. |
+| 00:01,920 | Today we are going to learn how to record a video. | Hoje vamos aprender a gravar um vídeo. |
+| 00:05,240 | First, check your microphone and press the red button. | Primeiro, verifique o microfone e pressione o botão vermelho. |
+
+</details>
+
 ## Instalação
 
-Ambiente de referência para Linux x86-64 com Ubuntu 24.04, Python 3.12 e Node.js 22 com npm. A placa de vídeo é opcional. Reserve alguns gigabytes livres para as dependências e os modelos, além do espaço dos seus vídeos.
+O ambiente de referência é o Ubuntu 24.04 em x86-64, com Python 3.12 e Node.js 22. Você pode usar apenas a CPU. Reserve alguns gigabytes livres para as dependências e os modelos, além do espaço dos seus vídeos.
 
 Instale o [Node.js com npm](https://nodejs.org/) e execute os comandos abaixo no terminal.
 
